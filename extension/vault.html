@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark light">
+  <title>Link Cabinet</title>
+  <link rel="stylesheet" href="app.css">
+</head>
+<body>
+  <main id="app">
+    <header class="masthead">
+      <div class="brand">
+        <img src="icon.svg" alt="">
+        <div>
+          <h1>Link Cabinet</h1>
+          <p id="subtitle">Private collection</p>
+        </div>
+      </div>
+      <button id="lockButton" class="button ghost" hidden>Lock</button>
+    </header>
+
+    <section id="setupView" class="panel" hidden>
+      <h2>Create the collection</h2>
+      <p class="muted">Choose a passphrase. It is never stored or synchronized and cannot be recovered.</p>
+      <form id="setupForm" class="stack">
+        <label>Passphrase
+          <input id="setupPassphrase" type="password" minlength="12" autocomplete="new-password" required>
+        </label>
+        <label>Confirm passphrase
+          <input id="setupConfirm" type="password" minlength="12" autocomplete="new-password" required>
+        </label>
+        <p id="setupError" class="error" role="alert"></p>
+        <button class="button primary" type="submit">Create</button>
+      </form>
+      <hr>
+      <h2>Restore encrypted backup</h2>
+      <p class="muted">Restore into a fresh collection. The backup remains encrypted.</p>
+      <label class="button">Choose backup
+        <input id="restoreFile" type="file" accept="application/json,.json" hidden>
+      </label>
+    </section>
+
+    <section id="lockView" class="panel" hidden>
+      <h2>Unlock</h2>
+      <p class="muted">Search and links stay inside this extension. They are not sent to browser search.</p>
+      <form id="unlockForm" class="stack">
+        <label>Passphrase
+          <input id="unlockPassphrase" type="password" autocomplete="current-password" required>
+        </label>
+        <p id="unlockError" class="error" role="alert"></p>
+        <button class="button primary" type="submit">Unlock</button>
+      </form>
+    </section>
+
+    <section id="vaultView" hidden>
+      <div class="toolbar">
+        <label class="search-wrap">
+          <span class="sr-only">Search collection</span>
+          <input id="searchInput" type="search" placeholder="Search this collection" autocomplete="off">
+        </label>
+        <button id="addLinkButton" class="button primary">Add link</button>
+        <button id="addFolderButton" class="button">New folder</button>
+        <button id="backupButton" class="button">Backup</button>
+        <button id="changePassphraseButton" class="button">Change passphrase</button>
+      </div>
+      <div id="desktopNotice" class="notice" hidden></div>
+      <div class="workspace">
+        <nav id="folderNav" aria-label="Folders"></nav>
+        <section class="results-panel">
+          <div class="results-head">
+            <h2 id="folderTitle">All links</h2>
+            <span id="resultCount" class="muted"></span>
+          </div>
+          <div id="resultList" class="result-list"></div>
+          <p id="emptyState" class="empty" hidden>No matching links.</p>
+        </section>
+      </div>
+    </section>
+
+    <dialog id="editorDialog">
+      <form id="editorForm" class="stack">
+        <h2 id="editorTitle">Add link</h2>
+        <label>Title
+          <input id="editTitle" type="text" maxlength="500">
+        </label>
+        <label>Address
+          <input id="editUrl" type="url" maxlength="4000" required>
+        </label>
+        <label>Folder
+          <select id="editFolder"></select>
+        </label>
+        <p id="editorError" class="error" role="alert"></p>
+        <div class="dialog-actions">
+          <button id="editorCancel" class="button" type="button">Cancel</button>
+          <button class="button primary" type="submit">Save</button>
+        </div>
+      </form>
+    </dialog>
+
+
+    <dialog id="passphraseDialog">
+      <form id="passphraseForm" class="stack">
+        <h2>Change passphrase</h2>
+        <p class="muted">All synced links will be re-encrypted. Other devices will need the new passphrase after they finish syncing.</p>
+        <label>Current passphrase
+          <input id="currentPassphrase" type="password" autocomplete="current-password" required>
+        </label>
+        <label>New passphrase
+          <input id="newPassphrase" type="password" minlength="12" autocomplete="new-password" required>
+        </label>
+        <label>Confirm new passphrase
+          <input id="newPassphraseConfirm" type="password" minlength="12" autocomplete="new-password" required>
+        </label>
+        <p id="passphraseError" class="error" role="alert"></p>
+        <p class="muted">Existing encrypted backups still require the old passphrase. Export a new backup after changing it.</p>
+        <div class="dialog-actions">
+          <button id="passphraseCancel" class="button" type="button">Cancel</button>
+          <button class="button primary" type="submit">Change passphrase</button>
+        </div>
+      </form>
+    </dialog>
+
+    <dialog id="folderDialog">
+      <form id="folderForm" class="stack">
+        <h2>New folder</h2>
+        <label>Name
+          <input id="folderName" type="text" maxlength="120" required>
+        </label>
+        <p id="folderError" class="error" role="alert"></p>
+        <div class="dialog-actions">
+          <button id="folderCancel" class="button" type="button">Cancel</button>
+          <button class="button primary" type="submit">Create</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
