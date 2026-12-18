@@ -1,5 +1,10 @@
 # Changelog
 
+## 1.1.1
+
+- Refresh the extension icon with a locked-bookmark design.
+- Declare the icon at toolbar, management, and page sizes, and use it as the extension-page favicon.
+
 ## 1.1.0
 
 - Add an in-extension **Change passphrase** action that re-encrypts the whole vault.

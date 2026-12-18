@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="extension/icon.svg" alt="Link Cabinet icon" width="96" height="96">
+</p>
+
 # Link Cabinet
 
 A private, passphrase-locked collection of saved links for Firefox.
